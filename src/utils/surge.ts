@@ -220,7 +220,7 @@ function nodeListMapper(
             nodeConfig.port,
             ...pickAndFormatStringList(
               nodeConfig,
-              ['psk', 'obfs', 'obfsHost', 'version', 'reuse'],
+              ['psk', 'obfs', 'obfsHost', 'version', 'reuse', 'udpRelay'],
               {
                 keyFormat: 'kebabCase',
               },
@@ -358,6 +358,10 @@ function nodeListMapper(
         `${nodeConfig.port}`,
         `password=${nodeConfig.password}`,
       ]
+
+      if (nodeConfig.udpRelay === true) {
+        result.push('udp-relay=true')
+      }
 
       if (nodeConfig.network === 'ws') {
         result.push('ws=true')
